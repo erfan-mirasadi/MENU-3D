@@ -19,11 +19,11 @@ export const DISHES = [
     turn: 4.71,
   },
   {
-    id: "strawberry",
-    model: `${MEDIA}/liman-coast/demo/strawberry-cake.glb`,
-    price: 340,
-    size: 24,
-    turn: 1.6,
+    id: "steak",
+    model: `${MEDIA}/liman-coast/demo/florence-steak.glb`,
+    price: 850,
+    size: 30,
+    turn: 0,
   },
   {
     id: "croissant",

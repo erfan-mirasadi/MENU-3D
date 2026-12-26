@@ -174,6 +174,13 @@ export default function LandingPage({ lang }) {
         <a href="mailto:erfan.mirasadi@gmail.com" className="hover:text-white">
           erfan.mirasadi@gmail.com
         </a>
+        <a
+          href="https://sketchfab.com/3d-models/florence-steak-fiorentina-bistecca-969285ae788c41cd914387cecf088708"
+          dir="ltr"
+          className="hover:text-white"
+        >
+          Steak scan: Shahriar Shahrabi, CC BY 4.0
+        </a>
       </footer>
     </main>
   );
