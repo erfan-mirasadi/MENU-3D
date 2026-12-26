@@ -9,8 +9,8 @@ export const translations = {
     drag: "Drag the plate",
     showOnTable: "Show on table",
     dishes: {
-      koobideh: "Koobideh kebab",
       pizza: "Prosciutto pizza",
+      cappuccino: "Cappuccino",
       mixed: "Mixed kebab",
       strawberry: "Strawberry cake",
       croissant: "Butter croissant",
@@ -77,8 +77,8 @@ export const translations = {
     drag: "بشقاب رو بکش",
     showOnTable: "نمایش روی میز",
     dishes: {
-      koobideh: "چلوکباب کوبیده",
       pizza: "پیتزا پروشوتو",
+      cappuccino: "کاپوچینو",
       mixed: "کباب قفقازی",
       strawberry: "کیک توت‌فرنگی",
       croissant: "کروسان کره‌ای",
@@ -145,8 +145,8 @@ export const translations = {
     drag: "Tabağı sürükle",
     showOnTable: "Masada göster",
     dishes: {
-      koobideh: "Kubide kebap",
       pizza: "Prosciutto pizza",
+      cappuccino: "Cappuccino",
       mixed: "Karışık kebap",
       strawberry: "Çilekli pasta",
       croissant: "Tereyağlı kruvasan",
@@ -213,8 +213,8 @@ export const translations = {
     drag: "اسحب الطبق",
     showOnTable: "اعرضه على الطاولة",
     dishes: {
-      koobideh: "كباب كوبيده",
       pizza: "بيتزا بروشوتو",
+      cappuccino: "كابتشينو",
       mixed: "كباب مشكل",
       strawberry: "كعكة الفراولة",
       croissant: "كرواسون بالزبدة",
@@ -281,8 +281,8 @@ export const translations = {
     drag: "Teller ziehen",
     showOnTable: "Auf dem Tisch",
     dishes: {
-      koobideh: "Kubideh-Kebab",
       pizza: "Pizza Prosciutto",
+      cappuccino: "Cappuccino",
       mixed: "Gemischter Kebab",
       strawberry: "Erdbeertorte",
       croissant: "Buttercroissant",
@@ -349,8 +349,8 @@ export const translations = {
     drag: "Потяните тарелку",
     showOnTable: "Показать на столе",
     dishes: {
-      koobideh: "Кебаб кубиде",
       pizza: "Пицца прошутто",
+      cappuccino: "Капучино",
       mixed: "Кебаб ассорти",
       strawberry: "Клубничный торт",
       croissant: "Круассан",

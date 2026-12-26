@@ -3,11 +3,18 @@ const MEDIA = "https://media.menu-3d.com";
 // `size` is the plate's real width in cm, `turn` the angle (rad) it first faces the visitor with.
 export const DISHES = [
   {
-    id: "koobideh",
-    model: `${MEDIA}/feredli/1771194509296-kababtaksikh-v01-opt.glb`,
-    price: 420,
-    size: 29,
-    turn: 0.95,
+    id: "pizza",
+    model: `${MEDIA}/liman-coast/1769718504950-pizza-opt.glb`,
+    price: 290,
+    size: 30,
+    turn: 0,
+  },
+  {
+    id: "cappuccino",
+    model: `${MEDIA}/liman-coast/demo/coffe-opt.glb`,
+    price: 95,
+    size: 16,
+    turn: 4.71,
   },
   {
     id: "strawberry",
@@ -15,13 +22,6 @@ export const DISHES = [
     price: 340,
     size: 24,
     turn: 1.6,
-  },
-  {
-    id: "pizza",
-    model: `${MEDIA}/liman-coast/1769718504950-pizza-opt.glb`,
-    price: 290,
-    size: 30,
-    turn: 0,
   },
   {
     id: "croissant",
