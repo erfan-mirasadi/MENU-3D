@@ -25,9 +25,8 @@ export default function PhoneMenu({ t, className = "" }) {
         <p className="mt-[0.5em] text-[1.9em] leading-[1.05] font-black tracking-tight text-balance uppercase">
           {t.dishes[dish.id]}
         </p>
-        <p className="mt-[0.1em] font-mono text-[2.1em] font-bold text-accent">
-          {dish.price}
-          <span className="text-[0.55em]">₺</span>
+        <p className="mt-[0.1em] font-mono text-[2.1em] font-bold text-accent rtl:font-(family-name:--font-vazirmatn)">
+          {t.prices[dish.id]}
         </p>
         <p className="mt-[0.7em] flex items-center gap-[0.6em] rounded-full border border-white/20 bg-white/8 px-[1.4em] py-[0.7em] text-[0.8em] font-bold tracking-wide uppercase">
           <MdViewInAr className="text-[1.5em]" />

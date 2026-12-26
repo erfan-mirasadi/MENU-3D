@@ -1,4 +1,6 @@
 // `titleScale` keeps the hero headline inside the screen in languages with longer words.
+// `prices` are what each dish typically costs where the language is spoken, not conversions.
+// The Turkish ones match the live demo menu.
 export const translations = {
   en: {
     titleScale: 1,
@@ -15,6 +17,14 @@ export const translations = {
       steak: "Florence steak",
       croissant: "Butter croissant",
       carrot: "Carrot cake",
+    },
+    prices: {
+      pizza: "$21",
+      cappuccino: "$5.50",
+      mixed: "$29",
+      steak: "$42",
+      croissant: "$4.75",
+      carrot: "$9",
     },
     phone: {
       title: "It’s all behind the QR code on the table",
@@ -84,6 +94,14 @@ export const translations = {
       croissant: "کروسان کره‌ای",
       carrot: "کیک هویج",
     },
+    prices: {
+      pizza: "۷۹۰٬۰۰۰ تومان",
+      cappuccino: "۱۶۰٬۰۰۰ تومان",
+      mixed: "۹۵۰٬۰۰۰ تومان",
+      steak: "۲٬۸۰۰٬۰۰۰ تومان",
+      croissant: "۲۵۰٬۰۰۰ تومان",
+      carrot: "۱۸۰٬۰۰۰ تومان",
+    },
     phone: {
       title: "همه‌ش پشت همون QR روی میزه",
       body: "مشتری اسکن می‌کنه و منو توی مرورگر باز می‌شه؛ لازم نیست چیزی نصب کنه. غذاها رو ورق می‌زنه و هر چی خواست اضافه می‌کنه.",
@@ -151,6 +169,14 @@ export const translations = {
       steak: "Floransa usulü biftek",
       croissant: "Tereyağlı kruvasan",
       carrot: "Havuçlu kek",
+    },
+    prices: {
+      pizza: "520₺",
+      cappuccino: "210₺",
+      mixed: "1.150₺",
+      steak: "1.950₺",
+      croissant: "160₺",
+      carrot: "290₺",
     },
     phone: {
       title: "Hepsi masadaki QR kodun arkasında",
@@ -220,6 +246,14 @@ export const translations = {
       croissant: "كرواسون بالزبدة",
       carrot: "كعكة الجزر",
     },
+    prices: {
+      pizza: "89 درهم",
+      cappuccino: "26 درهم",
+      mixed: "120 درهم",
+      steak: "260 درهم",
+      croissant: "18 درهم",
+      carrot: "38 درهم",
+    },
     phone: {
       title: "كل شيء خلف رمز QR على الطاولة",
       body: "يمسح الضيف الرمز فتفتح القائمة في المتصفح دون تثبيت أي شيء. يتنقل بين الأطباق ويضيف ما يريد.",
@@ -288,6 +322,14 @@ export const translations = {
       croissant: "Buttercroissant",
       carrot: "Karottenkuchen",
     },
+    prices: {
+      pizza: "13,90 €",
+      cappuccino: "3,90 €",
+      mixed: "22,90 €",
+      steak: "49,90 €",
+      croissant: "2,90 €",
+      carrot: "4,90 €",
+    },
     phone: {
       title: "Alles steckt hinter dem QR-Code am Tisch",
       body: "Gäste scannen ihn und die Karte öffnet sich im Browser, ganz ohne Installation. Sie wischen durch die Gerichte und wählen aus.",
@@ -355,6 +397,14 @@ export const translations = {
       steak: "Стейк по-флорентийски",
       croissant: "Круассан",
       carrot: "Морковный торт",
+    },
+    prices: {
+      pizza: "1 090 ₽",
+      cappuccino: "320 ₽",
+      mixed: "1 690 ₽",
+      steak: "4 900 ₽",
+      croissant: "350 ₽",
+      carrot: "490 ₽",
     },
     phone: {
       title: "Всё это — за QR-кодом на столе",

@@ -191,7 +191,9 @@ export default function DishStage({ t, demoHref }) {
             <div className="min-w-0 wide:flex wide:flex-col wide:items-end wide:gap-4">
               <p className="hidden items-baseline gap-3 text-xl font-bold wide:flex short:hidden">
                 {t.dishes[dish.id]}
-                <span className="font-mono text-2xl text-accent">{dish.price}₺</span>
+                <span className="font-mono text-2xl text-accent rtl:font-(family-name:--font-vazirmatn)">
+                  {t.prices[dish.id]}
+                </span>
               </p>
               <DishDock
                 names={t.dishes}

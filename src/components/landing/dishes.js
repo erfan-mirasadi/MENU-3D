@@ -6,14 +6,12 @@ export const DISHES = [
   {
     id: "pizza",
     model: `${MEDIA}/liman-coast/1769718504950-pizza-opt.glb`,
-    price: 290,
     size: 30,
     turn: 0,
   },
   {
     id: "cappuccino",
     model: `${MEDIA}/liman-coast/demo/coffe-opt.glb`,
-    price: 95,
     size: 16,
     scale: 0.7,
     turn: 4.71,
@@ -21,28 +19,24 @@ export const DISHES = [
   {
     id: "steak",
     model: `${MEDIA}/liman-coast/demo/florence-steak.glb`,
-    price: 850,
     size: 30,
     turn: 0,
   },
   {
     id: "croissant",
     model: `${MEDIA}/liman-coast/demo/croissant.glb`,
-    price: 95,
     size: 20,
     turn: 0.6,
   },
   {
     id: "mixed",
     model: `${MEDIA}/feredli/1773173769502-ghafghazi2-opt.glb`,
-    price: 700,
     size: 26,
     turn: 0,
   },
   {
     id: "carrot",
     model: `${MEDIA}/liman-coast/demo/carrot-cake.glb`,
-    price: 280,
     size: 23,
     turn: 0,
   },

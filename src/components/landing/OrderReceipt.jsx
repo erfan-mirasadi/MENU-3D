@@ -32,7 +32,7 @@ export default function OrderReceipt({ t, stations }) {
       </p>
       <p className="mt-2 flex justify-between gap-4 border-y border-dashed border-black/40 py-2 lg:mt-5 lg:py-5 lg:text-xl lg:font-bold">
         <span>1 × {t.dishes[dish.id]}</span>
-        <span>{dish.price}₺</span>
+        <span className="whitespace-nowrap">{t.prices[dish.id]}</span>
       </p>
       <ul className="lg:mt-3">
         {stations.map((station, index) => (
