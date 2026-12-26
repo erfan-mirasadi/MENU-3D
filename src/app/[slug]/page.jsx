@@ -4,7 +4,7 @@ import { getCategories } from "@/services/categoryService";
 import { getProducts } from "@/services/productService";
 import { getRestaurantBySlug } from "@/services/restaurantService";
 import { LanguageProvider } from "@/context/LanguageContext.jsx";
-import LandingClient from "@/components/landing/LandingClient";
+import LandingPage from "@/components/landing/LandingPage";
 
 const BASE_URL = "https://menu-3d.com";
 const LANDING_LANGS = new Set(["en", "tr", "fa", "ar", "de", "ru"]);
@@ -109,6 +109,11 @@ function buildJsonLd(lang, meta) {
       ],
     },
   ];
+}
+
+export async function generateViewport({ params }) {
+  const { slug } = await params;
+  return LANDING_LANGS.has(slug) ? { themeColor: "#000000" } : {};
 }
 
 export async function generateMetadata({ params }) {
@@ -237,7 +242,7 @@ export default async function Page({ params }) {
             dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
           />
         ))}
-        <LandingClient lang={decodedSlug} />
+        <LandingPage lang={decodedSlug} />
       </>
     );
   }

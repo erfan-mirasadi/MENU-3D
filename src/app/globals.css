@@ -94,3 +94,60 @@ body {
 .animate-float {
   animation: float 6s ease-in-out infinite;
 }
+
+/* ── Landing page ── */
+@custom-variant wide {
+  @media (min-width: 64rem), (min-width: 40rem) and (orientation: landscape) {
+    @slot;
+  }
+}
+@custom-variant short (@media (max-height: 30rem));
+
+body:has(.landing) {
+  background: #000;
+}
+
+@theme inline {
+  --font-display: var(--landing-display);
+}
+
+.landing {
+  --start: -1;
+  --dish-fill: 215cqh;
+  --landing-display: var(--font-dela), sans-serif;
+  --title-size: calc(min(17.6vw, 13svh) * var(--title-scale, 1));
+  --heading-size: clamp(1.9rem, 3.9vw, 3.75rem);
+  --display-size: clamp(2.4rem, 6.6vw, 6.5rem);
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+.landing:dir(rtl) {
+  --start: 1;
+  --dish-fill: 300cqh;
+  --landing-display: var(--font-lalezar), sans-serif;
+  --heading-size: clamp(2.3rem, 4.8vw, 4.75rem);
+  --display-size: clamp(3rem, 8vw, 8rem);
+  font-family: var(--font-vazirmatn), sans-serif;
+}
+
+@media (min-width: 64rem), (min-width: 40rem) and (orientation: landscape) {
+  .landing {
+    --title-size: calc(min(12.6vw, 25svh) * var(--title-scale, 1));
+  }
+}
+
+@media (max-height: 30rem) {
+  .landing {
+    --dish-fill: 240cqh;
+    --title-size: calc(18svh * var(--title-scale, 1));
+  }
+}
+
+/* Torn bottom edge of the thermal paper */
+.receipt {
+  --tooth: 9px;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
+    conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) bottom /
+      calc(var(--tooth) * 2) var(--tooth) repeat-x;
+}
