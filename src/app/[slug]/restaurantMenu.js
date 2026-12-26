@@ -67,7 +67,7 @@ export async function getRestaurantMetadata(slug) {
   return {
     title,
     description,
-    robots: { index: visibleProducts.length > 0 },
+    robots: { index: restaurant.is_active && visibleProducts.length > 0 },
     alternates: { canonical: url },
     openGraph: {
       title,
