@@ -1,3 +1,7 @@
+export const SITE_URL = "https://www.menu-3d.com";
+
+export const LANDING_LANGS = ["en", "tr", "fa", "ar", "de", "ru"];
+
 export const ORDER_STATUS = {
     DRAFT: 'draft',
     PENDING: 'pending',

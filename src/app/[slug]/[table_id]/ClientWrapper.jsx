@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import { TEMPLATE_COLORS } from "../restaurantMenu";
 
 const layouts = {
   modern: dynamic(() => import("@/components/templates/modern/ModernLayout")),
@@ -32,25 +33,6 @@ export default function ClientWrapper({
     isGuestMode,
   };
 
-  let themeColor = "#000000";
-  switch (style) {
-    case "modern":
-      themeColor = "#1F1D2B";
-      break;
-    case "classic":
-      themeColor = "#FDFBF7";
-      break;
-    case "minimal":
-      themeColor = "#FFFFFF";
-      break;
-    case "immersive":
-      themeColor = "#0f0f0f";
-      break;
-    case "three-d":
-      themeColor = "#000000";
-      break;
-  }
-
   const renderLayout = () => {
     const LayoutComponent = layouts[style];
     if (LayoutComponent) {
@@ -66,7 +48,7 @@ export default function ClientWrapper({
   return (
     <>
       <style>{`
-        body { background-color: ${themeColor} !important; }
+        body { background-color: ${TEMPLATE_COLORS[style]} !important; }
       `}</style>
       {renderLayout()}
     </>

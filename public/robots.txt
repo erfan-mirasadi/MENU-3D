@@ -1,10 +1,6 @@
+# Staff and login pages are kept out of search with noindex, which only works if crawlers can open them.
 User-agent: *
 Allow: /
-Disallow: /admin/
-Disallow: /cashier/
-Disallow: /waiter/
-Disallow: /chef/
-Disallow: /login
 Disallow: /api/
 
-Sitemap: https://menu-3d.com/sitemap.xml
+Sitemap: https://www.menu-3d.com/sitemap.xml

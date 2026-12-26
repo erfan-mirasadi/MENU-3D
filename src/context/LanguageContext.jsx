@@ -1,6 +1,8 @@
 "use client";
 import React, { createContext, useContext, useState, useEffect } from "react";
+import { useParams } from "next/navigation";
 import { useRestaurantData } from "@/app/hooks/useRestaurantData";
+import { LANDING_LANGS } from "@/lib/constants";
 
 const ALL_LANGUAGES = [
   { code: "en", name: "English", dir: "ltr", flag: "🇬🇧" },
@@ -1620,7 +1622,11 @@ export const LanguageProvider = ({ children, dbSettings }) => {
     return dbSettings?.default_language || restaurant?.default_language || "tr";
   });
 
+  // Landing pages get their language from the URL, so the saved app language must not replace it.
+  const isLanding = LANDING_LANGS.includes(useParams().slug);
+
   useEffect(() => {
+    if (isLanding) return;
     localStorage.setItem("app-lang", language);
 
     const currentLangConfig = ALL_LANGUAGES.find((l) => l.code === language);
@@ -1628,7 +1634,7 @@ export const LanguageProvider = ({ children, dbSettings }) => {
 
     document.documentElement.dir = dir;
     document.documentElement.lang = language;
-  }, [language, restaurant]);
+  }, [language, restaurant, isLanding]);
 
   const t = (key) =>
     DICTIONARY[language]?.[key] || DICTIONARY["tr"][key] || key;

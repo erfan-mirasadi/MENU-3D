@@ -87,7 +87,7 @@ export default function LandingPage({ lang }) {
                   >
                     <Image
                       src={`/images/${image}.png`}
-                      alt=""
+                      alt={`Menu 3D: ${t.stations[id].title}`}
                       width={width}
                       height={height}
                       sizes={isPhone ? "304px" : "(max-width: 1024px) 100vw, 72vw"}

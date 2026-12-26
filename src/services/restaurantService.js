@@ -16,6 +16,23 @@ export async function getRestaurantBySlug(slug) {
   return data;
 }
 
+export async function getPublishedRestaurantSlugs() {
+  const { data, error } = await supabase
+    .from("restaurants")
+    .select("slug, products!inner(id)")
+    .eq("is_active", true)
+    .eq("products.is_deleted", false)
+    .not("products.is_available", "is", false)
+    .limit(1, { referencedTable: "products" });
+
+  if (error) {
+    console.error("Error fetching published restaurants:", error);
+    return [];
+  }
+
+  return data.map(({ slug }) => slug);
+}
+
 export async function getRestaurantByOwnerId(ownerId) {
   const { data, error } = await supabase
     .from("restaurants")

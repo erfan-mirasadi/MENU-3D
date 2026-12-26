@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { getMiddlewareAuthContext } from "@/services/middlewareAuthService";
-
-const LANDING_LANGS = new Set(["en", "tr", "fa", "ar", "de", "ru"]);
+import { LANDING_LANGS } from "@/lib/constants";
 
 // Map country codes to landing languages
 const COUNTRY_TO_LANG = {
@@ -82,7 +81,7 @@ function detectLang(request) {
   const codes = header
     .split(",")
     .map((p) => p.trim().split(";")[0].split("-")[0].toLowerCase());
-  return codes.find((c) => LANDING_LANGS.has(c)) || "en";
+  return codes.find((c) => LANDING_LANGS.includes(c)) || "en";
 }
 
 export async function middleware(request) {
@@ -92,7 +91,7 @@ export async function middleware(request) {
 
   // Set page language for landing routes (/en, /tr, etc.)
   const firstSegment = pathname.split("/")[1];
-  if (LANDING_LANGS.has(firstSegment)) {
+  if (LANDING_LANGS.includes(firstSegment)) {
     requestHeaders.set("x-page-lang", firstSegment);
   }
 

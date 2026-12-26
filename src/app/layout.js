@@ -4,6 +4,7 @@ import { Geist, Geist_Mono, Gulzar } from "next/font/google";
 import { Toaster } from "react-hot-toast";
 import RestaurantProvider from "@/app/hooks/useRestaurantData";
 import { LanguageProvider } from "@/context/LanguageContext";
+import { SITE_URL } from "@/lib/constants";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,9 +27,9 @@ const gulzarFont = Gulzar({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://menu-3d.com"),
+  metadataBase: new URL(SITE_URL),
   title: "Menu 3D",
-  description: "Pro Digital 3D Menu",
+  description: "3D QR menu and ordering for restaurants and cafés.",
   applicationName: "Menu 3D",
   appleWebApp: {
     capable: true,
@@ -39,25 +40,8 @@ export const metadata = {
     telephone: false,
   },
   icons: {
-    icon: "/logo-web.png",
-    apple: "/logo-web.png",
-  },
-  openGraph: {
-    title: "Menu 3D",
-    description: "Pro Digital 3D Menu",
-    images: [
-      {
-        url: "https://menu-3d.com/logo-web.png",
-        width: 1200,
-        height: 630,
-        alt: "Menu 3D — Interactive 3D Digital Menu",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  other: {
-    "mobile-web-app-capable": "yes",
+    icon: "/icon.png",
+    apple: "/apple-icon.png",
   },
 };
 

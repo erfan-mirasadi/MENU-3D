@@ -1,6 +1,11 @@
 import { redirect } from "next/navigation";
 import { getServerAuthContext } from "@/services/authServerService";
 
+export const metadata = {
+  title: "Log in | Menu 3D",
+  robots: { index: false },
+};
+
 export default async function LoginLayout({ children }) {
   const { user, profile } = await getServerAuthContext();
 
