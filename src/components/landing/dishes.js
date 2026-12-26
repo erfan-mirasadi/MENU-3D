@@ -1,6 +1,7 @@
 const MEDIA = "https://media.menu-3d.com";
 
 // `size` is the plate's real width in cm, `turn` the angle (rad) it first faces the visitor with.
+// `scale` shrinks tall dishes, which would otherwise look oversized next to flat plates.
 export const DISHES = [
   {
     id: "pizza",
@@ -14,6 +15,7 @@ export const DISHES = [
     model: `${MEDIA}/liman-coast/demo/coffe-opt.glb`,
     price: 95,
     size: 16,
+    scale: 0.7,
     turn: 4.71,
   },
   {

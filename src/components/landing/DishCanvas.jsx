@@ -46,6 +46,8 @@ function prepareModel(scene) {
     });
   });
 
+  // useGLTF hands back the same scene next time, still shifted by the offset below.
+  scene.position.set(0, 0, 0);
   const box = new THREE.Box3().setFromObject(scene);
   const size = box.getSize(new THREE.Vector3());
   return {

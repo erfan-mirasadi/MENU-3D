@@ -118,7 +118,7 @@ export default function DishStage({ t, demoHref }) {
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
         onPointerLeave={endDrag}
-        style={{ "--phone": 0, "--table": 0 }}
+        style={{ "--phone": 0, "--table": 0, "--dish-scale": dish.scale ?? 1 }}
         className="sticky top-0 h-svh cursor-grab touch-pan-y overflow-hidden select-none active:cursor-grabbing"
       >
         {/* Step 1: the dish cuts through the headline */}
@@ -135,7 +135,7 @@ export default function DishStage({ t, demoHref }) {
             <DishSlot
               step="hero"
               {...slotProps}
-              className="absolute top-1/2 left-1/2 w-[min(96vw,195cqh)] -translate-1/2 opacity-[calc(1-var(--phone)*2)] wide:w-[min(46vw,var(--dish-fill))]"
+              className="absolute top-1/2 left-1/2 w-[calc(min(96vw,195cqh)*var(--dish-scale))] -translate-1/2 opacity-[calc(1-var(--phone)*2)] wide:w-[calc(min(46vw,var(--dish-fill))*var(--dish-scale))]"
             />
           </div>
           <div className="row-start-4 mt-4 flex translate-y-[calc(var(--phone)*(100%+3rem))] flex-col gap-4 sm:gap-6 wide:flex-row wide:items-end wide:justify-between">
@@ -188,7 +188,7 @@ export default function DishStage({ t, demoHref }) {
             <DishSlot
               step="phone"
               {...slotProps}
-              className="absolute top-[53%] left-1/2 w-[29em] -translate-1/2 opacity-[calc(var(--phone)*2-1-var(--table)*2)]"
+              className="absolute top-[53%] left-1/2 w-[calc(29em*var(--dish-scale))] -translate-1/2 opacity-[calc(var(--phone)*2-1-var(--table)*2)]"
             />
           </div>
         </div>
@@ -206,7 +206,7 @@ export default function DishStage({ t, demoHref }) {
               {t.table.body}
             </p>
           </div>
-          <div className="absolute top-[63%] left-1/2 w-[min(80vw,54svh)] -translate-1/2 wide:top-[61%]">
+          <div className="absolute top-[63%] left-1/2 w-[calc(min(80vw,54svh)*var(--dish-scale))] -translate-1/2 wide:top-[61%]">
             <div className="absolute -inset-x-[3%] top-[36%] h-[60%] rounded-[50%] bg-black/80 opacity-(--table) blur-2xl" />
             <DishSlot
               step="table"
