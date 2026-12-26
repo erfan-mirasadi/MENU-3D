@@ -1,5 +1,6 @@
 "use client";
 import { useState, useRef, useImperativeHandle } from "react";
+import { loadModelViewer } from "@/lib/modelViewer";
 
 export default function HiddenARLauncher({ arRef }) {
   const [url, setUrl] = useState(null);
@@ -9,9 +10,7 @@ export default function HiddenARLauncher({ arRef }) {
   useImperativeHandle(arRef, () => ({
     launchAR: async (modelUrl, modelUrlIos) => {
       try {
-        if (!customElements.get("model-viewer")) {
-           await import("@google/model-viewer");
-        }
+        await loadModelViewer();
 
         if (!isSetup.current && customElements.get("model-viewer")) {
            const ModelViewerElement = customElements.get("model-viewer");

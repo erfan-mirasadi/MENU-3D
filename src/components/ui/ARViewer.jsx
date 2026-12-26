@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { loadModelViewer } from "@/lib/modelViewer";
 
 export default function ARViewer({ modelUrl, modelUrlIos, posterUrl, alt, children }) {
   const [isMounted, setIsMounted] = useState(false);
@@ -9,18 +10,11 @@ export default function ARViewer({ modelUrl, modelUrlIos, posterUrl, alt, childr
   useEffect(() => {
     setIsMounted(true);
     setIsIOS(/iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream);
-    const isDefined = customElements.get("model-viewer");
-
-    if (!isDefined) {
-      import("@google/model-viewer")
-        .then(() => {
-        })
-        .catch((err) => {
-          if (!err.message.includes("already been used")) {
-            console.error("3D Load Error:", err);
-          }
-        });
-    }
+    loadModelViewer().catch((err) => {
+      if (!err.message.includes("already been used")) {
+        console.error("3D Load Error:", err);
+      }
+    });
   }, []);
 
   if (!isMounted) return null;
