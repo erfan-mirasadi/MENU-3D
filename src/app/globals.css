@@ -111,6 +111,23 @@ body:has(.landing) {
   --font-display: var(--landing-display);
 }
 
+/* Scroll progress of the dish stage, set on each moving layer by DishStage. If these
+   inherited, every scrolled frame would restyle the whole stage. */
+@property --phone {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --table {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.landing :is([class*="--phone"], [class*="--table"]) {
+  will-change: translate, opacity;
+}
+
 .landing {
   --start: -1;
   --dish-fill: 215cqh;

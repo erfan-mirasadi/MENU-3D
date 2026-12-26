@@ -10,6 +10,8 @@ import { useDish } from "./DishProvider";
 
 const DishCanvas = dynamic(() => import("./DishCanvas"), { ssr: false });
 
+const EASE_PER_MS = 0.018;
+
 const smoothstep = (from, to, value) => {
   const x = Math.min(1, Math.max(0, (value - from) / (to - from)));
   return x * x * (3 - 2 * x);
@@ -54,30 +56,60 @@ export default function DishStage({ t, demoHref }) {
   const handleReady = useCallback((id) => setReadyId(id), []);
 
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches)
-      motionRef.current.idleSpeed = 0;
+    const isCalm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const motion = motionRef.current;
+    // Only the elements whose classes read a number receive it, see globals.css.
+    const layers = {
+      phone: stageRef.current.querySelectorAll('[class*="--phone"]'),
+      table: stageRef.current.querySelectorAll('[class*="--table"]'),
+    };
+    let stageHeight;
+    let frame = 0;
+    let lastTime = 0;
+    if (isCalm) motion.idleSpeed = 0;
 
-    // CSS choreographs every layer from these two numbers.
-    const syncScroll = () => {
-      const progress = -trackRef.current.getBoundingClientRect().top / stageRef.current.clientHeight;
-      const phone = smoothstep(0.12, 0.95, progress);
-      const table = smoothstep(1.35, 2.15, progress);
-      Object.assign(motionRef.current, { phone, table });
-      stageRef.current.style.setProperty("--phone", phone);
-      stageRef.current.style.setProperty("--table", table);
+    // CSS choreographs every layer from these two numbers. They ease towards the scroll
+    // position, so a coarse mouse wheel or a dropped frame never shows up as a jump.
+    const moveLayers = (time) => {
+      const progress = window.scrollY / stageHeight;
+      const targets = {
+        phone: smoothstep(0.12, 0.95, progress),
+        table: smoothstep(1.35, 2.15, progress),
+      };
+      const elapsed = lastTime ? time - lastTime : 16;
+      const ease = isCalm ? 1 : 1 - Math.exp(-elapsed * EASE_PER_MS);
+      let isMoving = false;
+
+      for (const [name, target] of Object.entries(targets)) {
+        const gap = target - motion[name];
+        if (gap === 0) continue;
+        motion[name] = Math.abs(gap) < 0.0005 ? target : motion[name] + gap * ease;
+        layers[name].forEach((layer) => layer.style.setProperty(`--${name}`, motion[name]));
+        isMoving = true;
+      }
+      lastTime = isMoving ? time : 0;
+      frame = isMoving ? requestAnimationFrame(moveLayers) : 0;
+    };
+    const followScroll = () => {
+      frame ||= requestAnimationFrame(moveLayers);
+    };
+    const measure = () => {
+      stageHeight = stageRef.current.clientHeight;
+      followScroll();
     };
     const observer = new IntersectionObserver(([entry]) =>
       setIsOnScreen(entry.isIntersecting),
     );
 
-    syncScroll();
+    measure();
     observer.observe(trackRef.current);
-    window.addEventListener("scroll", syncScroll, { passive: true });
-    window.addEventListener("resize", syncScroll);
+    window.addEventListener("scroll", followScroll, { passive: true });
+    window.addEventListener("resize", measure);
     return () => {
+      cancelAnimationFrame(frame);
       observer.disconnect();
-      window.removeEventListener("scroll", syncScroll);
-      window.removeEventListener("resize", syncScroll);
+      window.removeEventListener("scroll", followScroll);
+      window.removeEventListener("resize", measure);
     };
   }, []);
 
@@ -118,7 +150,7 @@ export default function DishStage({ t, demoHref }) {
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
         onPointerLeave={endDrag}
-        style={{ "--phone": 0, "--table": 0, "--dish-scale": dish.scale ?? 1 }}
+        style={{ "--dish-scale": dish.scale ?? 1 }}
         className="sticky top-0 h-svh cursor-grab touch-pan-y overflow-hidden select-none active:cursor-grabbing"
       >
         {/* Step 1: the dish cuts through the headline */}
