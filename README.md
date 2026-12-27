@@ -4,7 +4,7 @@
 
 # Menu 3D
 
-**A 3D restaurant menu that guests open from a QR code, with the ordering, kitchen and payment tools behind it.**
+**A 3D restaurant menu guests open from a QR code, with ordering, kitchen and payments built in.**
 
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)](https://nextjs.org)
 [![React 19](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)](https://react.dev)
@@ -47,7 +47,7 @@ One deployment serves many restaurants. Each has its own menu, tables, staff, la
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/menu.webp" alt="3D Experience template" width="150" /><br /><b>3D Experience</b></td>
+    <td align="center"><img src="docs/screenshots/menu.webp" alt="3D Experience template" width="126" /><br /><b>3D Experience</b></td>
     <td align="center"><img src="public/landing/classic.webp" alt="Classic template" width="150" /><br /><b>Classic</b></td>
     <td align="center"><img src="public/landing/modern.webp" alt="Modern template" width="150" /><br /><b>Modern</b></td>
     <td align="center"><img src="public/landing/minimal.webp" alt="Minimal template" width="150" /><br /><b>Minimal</b></td>
@@ -68,16 +68,15 @@ One deployment serves many restaurants. Each has its own menu, tables, staff, la
 
 ## How an order moves
 
-```mermaid
-flowchart LR
-    A[draft<br/>in the shared cart] -->|guest sends| B[pending]
-    B -->|waiter or cashier confirms| C[confirmed]
-    C -->|sent to kitchen| D[preparing]
-    D -->|kitchen finishes| E[served]
-    E -->|bill fully paid| F[session closed]
-```
+| Status | When it changes |
+| :-- | :-- |
+| `draft` | A guest adds a dish to the shared cart |
+| `pending` | A guest sends the order |
+| `confirmed` | The waiter or cashier accepts it |
+| `preparing` | It goes to the kitchen |
+| `served` | The kitchen marks it as ready |
 
-Each step is a status change on `order_items` in Supabase. Open screens listen for those changes, so nobody has to refresh. If a restaurant turns a module off, its step is skipped.
+Open screens listen for these changes on `order_items` through Supabase Realtime, so nobody has to refresh. If a restaurant turns a module off, its step is skipped. The table's session closes once the bill is fully paid.
 
 ## Tech stack
 
