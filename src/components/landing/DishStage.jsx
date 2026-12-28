@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { RiDragMoveLine } from "react-icons/ri";
 import DishDock from "./DishDock";
+import IntroCurtain from "./IntroCurtain";
 import PhoneMenu from "./PhoneMenu";
 import { useDish } from "./DishProvider";
 
@@ -142,7 +143,7 @@ export default function DishStage({ t, demoHref }) {
   const slotProps = { dishId: dish.id, isLive };
 
   return (
-    <section ref={trackRef} className="relative h-[355svh]">
+    <section ref={trackRef} className="relative h-[355svh] has-data-intro:z-30">
       <div
         ref={stageRef}
         onPointerDown={startDrag}
@@ -266,6 +267,8 @@ export default function DishStage({ t, demoHref }) {
             onReady={handleReady}
           />
         </div>
+
+        <IntroCurtain isReady={isLive} />
       </div>
     </section>
   );

@@ -168,3 +168,16 @@ body:has(.landing) {
     conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) bottom /
       calc(var(--tooth) * 2) var(--tooth) repeat-x;
 }
+
+/* Loading curtain: the shade slides off the wordmark, so it seems to fill with light */
+@keyframes intro-fill {
+  to {
+    transform: translateX(95%);
+  }
+}
+@keyframes intro-timeout {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
