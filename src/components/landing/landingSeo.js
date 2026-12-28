@@ -45,6 +45,7 @@ export function getLandingMetadata(lang) {
   return {
     title,
     description,
+    robots: { "max-image-preview": "large" },
     alternates: {
       canonical: `/${lang}`,
       languages: {
@@ -89,6 +90,19 @@ export function getLandingJsonLd(lang) {
         url: SITE_URL,
         inLanguage: LANDING_LANGS,
         publisher: { "@id": organizationId },
+      },
+      {
+        "@type": "WebPage",
+        url: `${SITE_URL}/${lang}`,
+        name: META[lang].title,
+        inLanguage: lang,
+        // Search results crop their thumbnail to a square, which og.jpg would not survive.
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}/landing/pizza-square.jpg`,
+          width: 1200,
+          height: 1200,
+        },
       },
       {
         "@type": "SoftwareApplication",
