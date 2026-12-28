@@ -36,7 +36,7 @@ export const translations = {
     },
     order: {
       title: "One order, four screens",
-      body: "The guest confirms once. The waiter, the kitchen, the till and the owner all see it at the same moment.",
+      body: "The guest confirms once. The waiter, the kitchen, the till and the owner all see it at the same moment. All four install on a phone or tablet like any other app (PWA).",
     },
     stations: {
       waiter: {
@@ -112,7 +112,7 @@ export const translations = {
     },
     order: {
       title: "یه سفارش، چهار تا صفحه",
-      body: "مشتری یه بار تأیید می‌کنه؛ گارسون، آشپزخونه، صندوق و مدیر همون لحظه می‌بیننش.",
+      body: "مشتری یه بار تأیید می‌کنه؛ گارسون، آشپزخونه، صندوق و مدیر همون لحظه می‌بیننش. هر چهار تا هم مثل یه اپ (PWA) روی گوشی و تبلت نصب می‌شن.",
     },
     stations: {
       waiter: {
@@ -188,7 +188,7 @@ export const translations = {
     },
     order: {
       title: "Tek sipariş, dört ekran",
-      body: "Misafir bir kez onaylar. Garson, mutfak, kasa ve işletmeci siparişi aynı anda görür.",
+      body: "Misafir bir kez onaylar. Garson, mutfak, kasa ve işletmeci siparişi aynı anda görür. Dördü de telefona veya tablete uygulama gibi (PWA) yüklenir.",
     },
     stations: {
       waiter: {
@@ -264,7 +264,7 @@ export const translations = {
     },
     order: {
       title: "طلب واحد، أربع شاشات",
-      body: "يؤكد الضيف مرة واحدة، فيراه النادل والمطبخ والصندوق والمدير في اللحظة نفسها.",
+      body: "يؤكد الضيف مرة واحدة، فيراه النادل والمطبخ والصندوق والمدير في اللحظة نفسها. والشاشات الأربع تُثبَّت على الهاتف أو الجهاز اللوحي كأي تطبيق (PWA).",
     },
     stations: {
       waiter: {
@@ -340,7 +340,7 @@ export const translations = {
     },
     order: {
       title: "Eine Bestellung, vier Bildschirme",
-      body: "Der Gast bestätigt einmal. Service, Küche, Kasse und Inhaber sehen die Bestellung im selben Moment.",
+      body: "Der Gast bestätigt einmal. Service, Küche, Kasse und Inhaber sehen die Bestellung im selben Moment. Alle vier lassen sich wie eine App (PWA) auf Handy oder Tablet installieren.",
     },
     stations: {
       waiter: {
@@ -416,7 +416,7 @@ export const translations = {
     },
     order: {
       title: "Один заказ, четыре экрана",
-      body: "Гость подтверждает один раз. Официант, кухня, касса и владелец видят заказ в ту же секунду.",
+      body: "Гость подтверждает один раз. Официант, кухня, касса и владелец видят заказ в ту же секунду. Все четыре экрана ставятся на телефон или планшет как обычное приложение (PWA).",
     },
     stations: {
       waiter: {
